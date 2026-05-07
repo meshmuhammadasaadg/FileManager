@@ -1,4 +1,8 @@
 using FileManager.Api.Persistence;
+using FileManager.Api.Services;
+using FluentValidation;
+using SharpGrip.FluentValidation.AutoValidation.Mvc.Extensions;
+using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,10 +11,16 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ??
-    throw new ArgumentException("");
+    throw new InvalidOperationException("Connection string 'DefaultConnection' not found");
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
+
+builder.Services
+    .AddFluentValidationAutoValidation()
+    .AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
+
+builder.Services.AddScoped<IFileService, FileService>();
 
 var app = builder.Build();
 

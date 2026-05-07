@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<configuration>
+  <configSections>
+    <section name="ERPSystem.Data" type="ERPSystem.Data.Bases.NetTiersServiceSection, ERPSystem.Data" allowDefinition="MachineToApplication" restartOnExternalChanges="true"/>
+  </configSections>
+  <connectionStrings>
+    <add name="netTiersConnectionString" connectionString="Empty"/>
+
+  </connectionStrings>
+  <ERPSystem.Data defaultProvider="SqlNetTiersProvider">
+    <providers>
+      <add name="SqlNetTiersProvider" type="ERPSystem.Data.SqlClient.SqlNetTiersProvider, ERPSystem.Data.SqlClient" connectionStringName="netTiersConnectionString" providerInvariantName="System.Data.SqlClient" entityFactoryType="ERPSystem.Entities.EntityFactory" useEntityFactory="true" enableEntityTracking="false" enableMethodAuthorization="false" useStoredProcedure="false"/>
+    </providers>
+  </ERPSystem.Data>
+
+  <appSettings>
+     <add key="ServerName" value="mwndPvPIRJE="/>
+    <add key="SystemDatabase" value ="VtYCQBm0HLI="/>
+    <add key="SecurityDatabase" value="IxYmvYZdF2mN/j5j2nqAEA=="/>
+    <add key="IntegratedSecurity" value="y8uhC3UqkII="/>
+    <add key="UserName" value="B0mlURM44t8="/>
+    <add key="UserPassword" value="B0mlURM44t8="/>
+    <add key="FasicalYear" value="RPVZNR7Jipg="/>
+    <add key="ApplyFullPrivilges" value="true"/>
+    <add key="UsingLookupForm" value="false"/>
+    <add key="IsSingleDataBase" value="false"/> 
+    <add key="ApplyDefaultLogin" value="FALSE"/>
+    <add key="IsDemoVersion" value="false"/>
+    <add key="SystemStartAtYear" value="2020"/>
+    <add key="IsSingleSysten" value="False"/>
+    <add key="SingleSystemCode" value=""/>
+    <add key="Port" value="COM3"/>
+    <add key="BaudRate" value="9600"/>
+    <add key="DataBits" value="8"/>
+    <add key="Parity" value="None"/> 
+    <add key="ClientSettingsProvider.ServiceUri" value=""/>
+  </appSettings>
+  <system.web>
+    <membership defaultProvider="ClientAuthenticationMembershipProvider">
+      <providers>
+        <add name="ClientAuthenticationMembershipProvider" type="System.Web.ClientServices.Providers.ClientFormsAuthenticationMembershipProvider, System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" serviceUri=""/>
+      </providers>
+    </membership>
+    <roleManager defaultProvider="ClientRoleProvider" enabled="true">
+      <providers>
+        <add name="ClientRoleProvider" type="System.Web.ClientServices.Providers.ClientRoleProvider, System.Web.Extensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" serviceUri="" cacheTimeout="86400"/>
+      </providers>
+    </roleManager>
+  </system.web>
+
+  <runtime>
+    <legacyCorruptedStateExceptionsPolicy enabled="true"/>
+  </runtime>
+
+
+  <startup>
+    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.6"/>
+  </startup>
+</configuration>
