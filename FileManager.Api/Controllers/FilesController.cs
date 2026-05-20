@@ -15,7 +15,7 @@ public class FilesController(IFileService fileService) : ControllerBase
     {
         var fileId = await _fileService.UploadAsync(request.File, cancellationToken);
 
-        return Created();
+        return CreatedAtAction(nameof(Download), new { id = fileId }, null);
     }
 
     [HttpPost("upload-many")]
@@ -24,5 +24,33 @@ public class FilesController(IFileService fileService) : ControllerBase
         var filesId = await _fileService.UploadManyAsync(request.Files, cancellationToken);
 
         return Ok(filesId);
+    }
+
+    [HttpPost("upload-image")]
+    public async Task<IActionResult> UploadImage([FromForm] UploadImageRequest request, CancellationToken cancellationToken)
+    {
+        await _fileService.UploadImageAsync(request.Image, cancellationToken);
+
+        return Created();
+    }
+
+    [HttpGet("download/{id}")]
+    public async Task<IActionResult> Download([FromRoute] Guid id, CancellationToken cancellationToken)
+    {
+        var result = await _fileService.DownloadAsync(id, cancellationToken);
+
+        return result is null
+            ? NotFound()
+            : File(result.FileContent, result.ContentType, result.FileName);
+    }
+
+    [HttpGet("stream/{id}")]
+    public async Task<IActionResult> Stream([FromRoute] Guid id, CancellationToken cancellationToken)
+    {
+        var result = await _fileService.StreamAsync(id, cancellationToken);
+
+        return result is null
+            ? NotFound()
+            : File(result.Stream, result.ContentType, result.Inline ? null : result.FileName, enableRangeProcessing: true);
     }
 }

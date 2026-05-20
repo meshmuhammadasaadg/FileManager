@@ -1,11 +1,9 @@
 using FileManager.Api.Persistence;
 using FileManager.Api.Services;
-using FluentValidation;
 using SharpGrip.FluentValidation.AutoValidation.Mvc.Extensions;
 using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
-
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
@@ -34,5 +32,9 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+
+//app.UseStaticFiles();
+
+app.MapStaticAssets();
 
 app.Run();
